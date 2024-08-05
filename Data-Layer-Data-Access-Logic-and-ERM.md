@@ -154,6 +154,7 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 #### Roles
 - `role_id`: SERIAL PRIMARY KEY
 - `role_name`: VARCHAR(100), NOT NULL
+- `role_description`: TEXT
 
 #### Special Opening Hours
 - `special_opening_hour_id`: SERIAL PRIMARY KEY
