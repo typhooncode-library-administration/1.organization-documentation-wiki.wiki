@@ -186,11 +186,11 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `fk_genre_id`: INT, PRIMARY KEY, NOT NULL
 - `fk_book_id`: INT, PRIMARY KEY, NOT NULL
 
-#### Loan Items
+#### rel_loan_items
 - `loan_item_id`: SERIAL PRIMARY KEY
 - `fk_loan_id`: INT, NOT NULL
 - `fk_media_instance_id`: INT, NOT NULL
-- `status`: ENUM('on_loan', 'returned', 'lost'), DEFAULT 'on_loan'
+- `status`: type: status:(ENUM('on_loan', 'returned', 'lost'), DEFAULT 'on_loan')
 
 #### rel_media_inventory_media
 - `fk_inventory_id`: INT, NOT NULL
