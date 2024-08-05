@@ -9,7 +9,7 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 ### ERM Diagram
 
 
-![Database Structure](..[ERM_Library_Management_System.png](https://github.com/typhooncode-library-administration/1.organization-documentation-wiki/blob/main/ERM_Library_Management_System.png))
+![Database Structure]((https://github.com/typhooncode-library-administration/1.organization-documentation-wiki/blob/main/ERM_Library_Management_System.png))
 
 ### Entity Descriptions
 
