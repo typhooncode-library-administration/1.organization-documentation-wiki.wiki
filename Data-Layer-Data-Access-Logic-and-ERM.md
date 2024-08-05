@@ -70,7 +70,7 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Libraries
 - `library_id`: SERIAL PRIMARY KEY
-- `fk_manager_id`: REFERENCES employees(employee_id) ON DELETE SET NULL
+- `fk_manager_id`: Foreign Key REFERENCES employees(employee_id) ON DELETE SET NULL
 - `library_name`: VARCHAR(100), NOT NULL
 - `street`: VARCHAR(100), NOT NULL
 - `house_number`: VARCHAR(10), NOT NULL
@@ -86,12 +86,13 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Library Cards
 - `library_card_id`: SERIAL PRIMARY KEY
-- `fk_member_id`: INT, NOT NULL
-- `status`: ENUM('active', 'invalid', 'expired')
-- `card_number`: VARCHAR(50), UNIQUE
-- `issue_date`: DATE
+- `fk_member_id`: INT,Foreign Key, NOT NULL
+- `fk_library_id`: INT,Foreign Key, NOT NULL
+- `status`: type:status (ENUM('active', 'invalid', 'expired'))
+- `card_number`: VARCHAR(20), UNIQUE
+- `issue_date`: DATE, NOT NULL
 - `extension_date`: DATE
-- `expiry_date`: DATE
+- `expiry_date`: DATE, NOT NULL
 
 #### Loan Items
 - `loan_item_id`: SERIAL PRIMARY KEY
