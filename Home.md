@@ -8,11 +8,10 @@ Welcome to the Library Management System documentation. Here you will find detai
 
 ## Table of Contents
 
-- [Datalayer](Datalayer)
-- [Frontend](Frontend)
-- [Backend](Backend)
 - [Software Requirements](Software-Requirements)
-- [Entity-Relationship Model (ERM)](Entity-Relationship-Model)
+- [Data Access Logic and ERM](Data Access Logic and ERM)
+- [Backend](Backend)
+- [Frontend](Frontend)
 - [Planned Features](Planned-Features)
 - [Getting Started](Getting-Started)
 - [Contributing](Contributing)
