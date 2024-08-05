@@ -90,32 +90,3 @@ This section outlines the functional and non-functional requirements for the Lib
 3. System checks availability and updates the book status.
 4. System adds the loan record to the user's history.
 5. System sends a confirmation email to the user.
-
-## Entity-Relationship Model (ERM)
-
-### ERM Diagram
-
-![ERM Diagram](path_to_erm_diagram_image)
-
-### Entity Descriptions
-
-#### Authors
-
-- `author_id`: INTEGER, Primary Key
-- `first_name`: VARCHAR(255)
-- `last_name`: VARCHAR(255)
-- `birth_date`: DATE
-
-#### Books
-
-- `book_id`: INTEGER, Primary Key
-- `title`: VARCHAR(255)
-- `publication_date`: DATE
-- `isbn`: VARCHAR(13), Unique
-- `author_id`: INTEGER, Foreign Key
-
-...
-
-### Relationships
-
-Description of the relationships between entities.
