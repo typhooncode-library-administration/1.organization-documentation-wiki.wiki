@@ -179,12 +179,12 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `fk_role_id`: INT, PRIMARY KEY, NOT NULL
 
 #### rel_event_participants
-- `fk_event_id`: INT, NOT NULL
-- `fk_member_id`: INT, NOT NULL
+- `fk_event_id`: INT, PRIMARY KEY, NOT NULL
+- `fk_member_id`: INT, PRIMARY KEY, NOT NULL
 
 #### rel_genre_books
-- `fk_genre_id`: INT, NOT NULL
-- `fk_book_id`: INT, NOT NULL
+- `fk_genre_id`: INT, PRIMARY KEY, NOT NULL
+- `fk_book_id`: INT, PRIMARY KEY, NOT NULL
 
 #### Loan Items
 - `loan_item_id`: SERIAL PRIMARY KEY
