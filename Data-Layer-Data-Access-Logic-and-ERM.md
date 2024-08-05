@@ -66,11 +66,11 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Genres
 - `genre_id`: SERIAL PRIMARY KEY
-- `genre`: VARCHAR(255), NOT NULL
+- `genre`: VARCHAR(50), NOT NULL
 
 #### Libraries
 - `library_id`: SERIAL PRIMARY KEY
-- `manager_id`: REFERENCES employees(employee_id) ON DELETE SET NULL
+- `fk_manager_id`: REFERENCES employees(employee_id) ON DELETE SET NULL
 - `library_name`: VARCHAR(100), NOT NULL
 - `street`: VARCHAR(100), NOT NULL
 - `house_number`: VARCHAR(10), NOT NULL
@@ -78,9 +78,8 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `postal_code`: VARCHAR(5), NOT NULL
 - `landline_area_code`: VARCHAR(10)
 - `landline_number`: VARCHAR(20)
-- `email`: VARCHAR(100), UNIQUE, NOT NULL
-- `established_date`: DATE
-- `manager_name`: VARCHAR(100)
+- `email`: VARCHAR(100), NOT NULL
+- `established_date`: DATE, NOT NULL
 - `total_study_seats`: SMALLINT
 - `total_parking_spots`: SMALLINT
 - `total_books`: INT
