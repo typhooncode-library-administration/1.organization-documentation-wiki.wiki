@@ -165,8 +165,8 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Universities
 - `university_id`: SERIAL PRIMARY KEY
-- `university_name`: VARCHAR(100), NOT NULL
-- `postal_code`: VARCHAR(10), NOT NULL
+- `university_name`: VARCHAR(255), NOT NULL
+- `postal_code`: VARCHAR(5), NOT NULL
 
 # Relationship Tables
 
