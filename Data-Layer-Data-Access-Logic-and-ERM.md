@@ -96,14 +96,16 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Loans
 - `loan_id`: SERIAL PRIMARY KEY
-- `fk_member_id`: INT, NOT NULL
-- `loan_date`: TIMESTAMP, NOT NULL
+- `fk_member_id`: INT,Foreign Key, NOT NULL
+- `loan_date`: DATE NOT NULL DEFAULT CURRENT_TIMESTAMP
 - `due_date`: DATE, NOT NULL
+- `return_date`: DATE, NOT NULL
 - `status`: ENUM('on_loan', 'returned', 'lost'), DEFAULT 'on_loan'
 
 #### Loan Extensions
 - `extension_id`: SERIAL PRIMARY KEY
-- `fk_loan_item_id`: INT, NOT NULL
+- `fk_loan_id`: INT,Foreign Key, NOT NULL
+- `extensions_used`: INT NOT NULL DEFAULT 0
 - `extension_date`: DATE, NOT NULL
 - `new_due_date`: DATE, NOT NULL
 
