@@ -171,12 +171,12 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 # Relationship Tables
 
 #### rel_authors_books
-- `fk_author_id`: INT, NOT NULL
-- `fk_book_id`: INT, NOT NULL
+- `fk_author_id`: INT, PRIMARY KEY, NOT NULL
+- `fk_book_id`: INT, PRIMARY KEY, NOT NULL
 
 #### rel_employees_roles
-- `fk_employee_id`: INT, NOT NULL
-- `fk_role_id`: INT, NOT NULL
+- `fk_employee_id`: INT, PRIMARY KEY, NOT NULL
+- `fk_role_id`: INT, PRIMARY KEY, NOT NULL
 
 #### rel_event_participants
 - `fk_event_id`: INT, NOT NULL
