@@ -41,7 +41,7 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Employees
 - `employee_id`: SERIAL PRIMARY KEY
-- `fk_library_id`: INT, NOT NULL
+- `fk_library_id`: INT,Foreign Key, NOT NULL
 - `first_name`: VARCHAR(50), NOT NULL
 - `last_name`: VARCHAR(50), NOT NULL
 - `birth_date`: DATE, NOT NULL
@@ -54,14 +54,14 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Events
 - `event_id`: SERIAL PRIMARY KEY
-- `fk_library_id`: INT, NOT NULL
+- `fk_library_id`: INT,Foreign Key, NOT NULL
 - `floor`: SMALLINT
 - `room`: VARCHAR(10)
-- `title`: VARCHAR(100)
+- `title`: VARCHAR(100) NOT NULL
 - `description`: TEXT
-- `start_time`: TIMESTAMP
-- `end_time`: TIMESTAMP
-- `max_participants`: SMALLINT
+- `start_time`: TIMESTAMP NOT NULL
+- `end_time`: TIMESTAMP NOT NULL
+- `max_participants`: SMALLINT NOT NULL
 - `registered_participants`: SMALLINT
 
 #### Genres
