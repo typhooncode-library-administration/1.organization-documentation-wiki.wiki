@@ -157,9 +157,8 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `role_description`: TEXT
 
 #### Special Opening Hours
-- `special_opening_hour_id`: SERIAL PRIMARY KEY
-- `fk_library_id`: INT, NOT NULL
-- `special_date`: DATE, NOT NULL
+- `fk_library_id`: INT, PRIMARY KEY, NOT NULL
+- `special_date`: DATE, PRIMARY KEY, NOT NULL
 - `open_time`: TIME, NOT NULL
 - `close_time`: TIME, NOT NULL
 - `description`: VARCHAR(255)
