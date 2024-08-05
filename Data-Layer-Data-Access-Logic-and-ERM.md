@@ -14,21 +14,184 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 ### Entity Descriptions
 
 #### Authors
-
 - `author_id`: INTEGER, Primary Key
-- `first_name`: VARCHAR(255)
-- `last_name`: VARCHAR(255)
+- `title`: VARCHAR(100)
+- `first_name`: VARCHAR(100)
+- `last_name`: VARCHAR(100)
 - `birth_date`: DATE
 
 #### Books
+- `book_id`: BIGINT, Primary Key
+- `fk_media_id`: INT, Foreign Key
+- `fk_publisher_id`: BIGINT, Foreign Key
+- `title`: VARCHAR(255), NOT NULL
+- `isbn_10`: INT
+- `dewey_decimal`: TEXT
+- `binding`: VARCHAR(100)
+- `language`: VARCHAR(50)
+- `edition`: TEXT
+- `page_count`: INT
+- `dimensions`: VARCHAR(100)
+- `structured_dimensions`: VARCHAR(100)
+- `overview`: TEXT
+- `excerpt`: TEXT
+- `synopsis`: TEXT
+- `reviews`: TEXT
+- `related_books`: TEXT
+- `other_isbns`: TEXT
 
-- `book_id`: INTEGER, Primary Key
-- `title`: VARCHAR(255)
-- `publication_date`: DATE
-- `isbn`: VARCHAR(13), Unique
-- `author_id`: INTEGER, Foreign Key
+#### Employees
+- `employee_id`: SERIAL PRIMARY KEY
+- `fk_library_id`: INT, NOT NULL
+- `first_name`: VARCHAR(50), NOT NULL
+- `last_name`: VARCHAR(50), NOT NULL
+- `birth_date`: DATE, NOT NULL
+- `email`: VARCHAR(100), UNIQUE, NOT NULL
+- `landline_area_code`: VARCHAR(10)
+- `landline_number`: VARCHAR(20)
+- `hire_date`: DATE, NOT NULL
+- `position`: VARCHAR(100)
+- `is_manager`: BOOLEAN, DEFAULT FALSE, NOT NULL
 
-...
+#### Events
+- `event_id`: SERIAL PRIMARY KEY
+- `fk_library_id`: INT, NOT NULL
+- `floor`: SMALLINT
+- `room`: VARCHAR(10)
+- `title`: VARCHAR(100)
+- `description`: TEXT
+- `start_time`: TIMESTAMP
+- `end_time`: TIMESTAMP
+- `max_participants`: SMALLINT
+- `registered_participants`: SMALLINT
+
+#### Genres
+- `genre_id`: SERIAL PRIMARY KEY
+- `genre`: VARCHAR(255), NOT NULL
+
+#### Libraries
+- `library_id`: SERIAL PRIMARY KEY
+- `manager_id`: REFERENCES employees(employee_id) ON DELETE SET NULL
+- `library_name`: VARCHAR(100), NOT NULL
+- `street`: VARCHAR(100), NOT NULL
+- `house_number`: VARCHAR(10), NOT NULL
+- `city`: VARCHAR(50), NOT NULL
+- `postal_code`: VARCHAR(5), NOT NULL
+- `landline_area_code`: VARCHAR(10)
+- `landline_number`: VARCHAR(20)
+- `email`: VARCHAR(100), UNIQUE, NOT NULL
+- `established_date`: DATE
+- `manager_name`: VARCHAR(100)
+- `total_study_seats`: SMALLINT
+- `total_parking_spots`: SMALLINT
+- `total_books`: INT
+
+#### Library Cards
+- `library_card_id`: SERIAL PRIMARY KEY
+- `fk_member_id`: INT, NOT NULL
+- `status`: ENUM('active', 'invalid', 'expired')
+- `card_number`: VARCHAR(50), UNIQUE
+- `issue_date`: DATE
+- `extension_date`: DATE
+- `expiry_date`: DATE
+
+#### Loan Items
+- `loan_item_id`: SERIAL PRIMARY KEY
+- `fk_loan_id`: INT, NOT NULL
+- `fk_media_instance_id`: INT, NOT NULL
+- `status`: ENUM('on_loan', 'returned', 'lost'), DEFAULT 'on_loan'
+
+#### Loans
+- `loan_id`: SERIAL PRIMARY KEY
+- `fk_member_id`: INT, NOT NULL
+- `loan_date`: TIMESTAMP, NOT NULL
+- `due_date`: DATE, NOT NULL
+- `status`: ENUM('on_loan', 'returned', 'lost'), DEFAULT 'on_loan'
+
+#### Loan Extensions
+- `extension_id`: SERIAL PRIMARY KEY
+- `fk_loan_item_id`: INT, NOT NULL
+- `extension_date`: DATE, NOT NULL
+- `new_due_date`: DATE, NOT NULL
+
+#### Loan Fee Policies
+- `policy_id`: SERIAL PRIMARY KEY
+- `fk_media_type_id`: INT, NOT NULL
+- `fk_member_type`: ENUM('general', 'internal')
+- `fee_amount`: DECIMAL(10, 2), NOT NULL
+
+#### Media
+- `media_id`: SERIAL PRIMARY KEY
+- `fk_media_type_id`: INT, NOT NULL
+- `publish_date`: DATE, NOT NULL
+- `isbn`: VARCHAR(20), UNIQUE
+
+#### Media Instances
+- `instance_id`: SERIAL PRIMARY KEY
+- `fk_inventory_id`: INT, NOT NULL
+- `status`: ENUM('available', 'checked_out', 'reserved', 'lost')
+- `location`: VARCHAR(100)
+- `access_restriction`: ENUM('general', 'internal', 'reference_only')
+
+#### Media Inventory
+- `inventory_id`: SERIAL PRIMARY KEY
+- `fk_library_id`: INT, NOT NULL
+- `fk_media_id`: INT, NOT NULL
+- `total_quantity`: INT, NOT NULL
+- `available_quantity`: INT, DEFAULT 0
+- `checked_out_quantity`: INT, DEFAULT 0
+- `lost_quantity`: INT, DEFAULT 0
+
+#### Media Types
+- `media_type_id`: SERIAL PRIMARY KEY
+- `media_type_name`: VARCHAR(50), NOT NULL
+
+#### Publishers
+- `publisher_id`: SERIAL PRIMARY KEY
+- `publisher_name`: VARCHAR(255), NOT NULL
+
+#### Roles
+- `role_id`: SERIAL PRIMARY KEY
+- `role_name`: VARCHAR(100), NOT NULL
+
+#### Special Opening Hours
+- `special_opening_hour_id`: SERIAL PRIMARY KEY
+- `fk_library_id`: INT, NOT NULL
+- `special_date`: DATE, NOT NULL
+- `open_time`: TIME, NOT NULL
+- `close_time`: TIME, NOT NULL
+- `description`: VARCHAR(255)
+
+#### Universities
+- `university_id`: SERIAL PRIMARY KEY
+- `university_name`: VARCHAR(100), NOT NULL
+- `postal_code`: VARCHAR(10), NOT NULL
+
+# Relationship Tables
+
+#### rel_authors_books
+- `fk_author_id`: INT, NOT NULL
+- `fk_book_id`: INT, NOT NULL
+
+#### rel_employees_roles
+- `fk_employee_id`: INT, NOT NULL
+- `fk_role_id`: INT, NOT NULL
+
+#### rel_event_participants
+- `fk_event_id`: INT, NOT NULL
+- `fk_member_id`: INT, NOT NULL
+
+#### rel_genre_books
+- `fk_genre_id`: INT, NOT NULL
+- `fk_book_id`: INT, NOT NULL
+
+#### rel_media_inventory_media
+- `fk_inventory_id`: INT, NOT NULL
+- `fk_media_id`: INT, NOT NULL
+
+#### rel_publishers_books
+- `fk_publisher_id`: INT, NOT NULL
+- `fk_book_id`: INT, NOT NULL
 
 ### Relationships
 
