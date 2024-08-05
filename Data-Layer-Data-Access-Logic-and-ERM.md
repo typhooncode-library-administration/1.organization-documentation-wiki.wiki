@@ -111,9 +111,13 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Loan Fee Policies
 - `policy_id`: SERIAL PRIMARY KEY
-- `fk_media_type_id`: INT, NOT NULL
-- `fk_member_type`: ENUM('general', 'internal')
-- `fee_amount`: DECIMAL(10, 2), NOT NULL
+- `fk_media_type_id`: INT,Foreign Key, NOT NULL
+- `member_type`: type:member_type(ENUM('general', 'internal')) NOT NULL
+- `max_loan_duration`: INT, NOT NULL
+- `max_extensions`: INT, NOT NULL
+- `extension_duration`: INT, NOT NULL
+- `overdue_fee`: DECIMAL(10, 2), NOT NULL
+- `max_overdue_fee`: DECIMAL(10, 2), NOT NULL
 
 #### Media
 - `media_id`: SERIAL PRIMARY KEY
