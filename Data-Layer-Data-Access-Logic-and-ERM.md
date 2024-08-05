@@ -135,9 +135,9 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `access_restriction`: type: access_restriction(ENUM('general', 'internal', 'reference_only'))
 
 #### Media Inventory
-- `inventory_id`: SERIAL PRIMARY KEY
-- `fk_library_id`: INT, NOT NULL
-- `fk_media_id`: INT, NOT NULL
+- `media_inventory_id`: SERIAL PRIMARY KEY
+- `fk_library_id`: INT,Foreign Key, NOT NULL
+- `fk_media_id`: INT,Foreign Key, NOT NULL
 - `total_quantity`: INT, NOT NULL
 - `available_quantity`: INT, DEFAULT 0
 - `checked_out_quantity`: INT, DEFAULT 0
