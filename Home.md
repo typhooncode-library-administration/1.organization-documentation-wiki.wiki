@@ -9,7 +9,7 @@ Welcome to the Library Management System documentation. Here you will find detai
 ## Table of Contents
 
 - [Software Requirements](Software-Requirements)
-- [Data Access Logic and ERM](Data Access Logic and ERM)
+- [Data Access Logic and ERM](Data-Access-Logic-and-ERM)
 - [Backend](Backend)
 - [Frontend](Frontend)
 - [Planned Features](Planned-Features)
