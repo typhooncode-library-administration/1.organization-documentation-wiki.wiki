@@ -14,22 +14,21 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 ### Entity Descriptions
 
 #### Authors
-- `author_id`: INTEGER, Primary Key
+- `author_id`: SERIAL, Primary Key
 - `title`: VARCHAR(100)
 - `first_name`: VARCHAR(100)
 - `last_name`: VARCHAR(100)
 - `birth_date`: DATE
 
 #### Books
-- `book_id`: BIGINT, Primary Key
-- `fk_media_id`: INT, Foreign Key
-- `fk_publisher_id`: BIGINT, Foreign Key
-- `title`: VARCHAR(255), NOT NULL
-- `isbn_10`: INT
+- `book_id`: Serial, Primary Key
+- `fk_media_id`: INT, Foreign Key, NOT NULL
+- `title`: VARCHAR(100), NOT NULL
+- `isbn_10`: VARCHAR(15)
 - `dewey_decimal`: TEXT
 - `binding`: VARCHAR(100)
-- `language`: VARCHAR(50)
-- `edition`: TEXT
+- `language`: VARCHAR(30)
+- `edition`: VARCHAR(30)
 - `page_count`: INT
 - `dimensions`: VARCHAR(100)
 - `structured_dimensions`: VARCHAR(100)
@@ -38,7 +37,7 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `synopsis`: TEXT
 - `reviews`: TEXT
 - `related_books`: TEXT
-- `other_isbns`: TEXT
+- `other_isbns`: VARCHAR(20)
 
 #### Employees
 - `employee_id`: SERIAL PRIMARY KEY
