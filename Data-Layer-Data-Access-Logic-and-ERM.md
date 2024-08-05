@@ -94,12 +94,6 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `extension_date`: DATE
 - `expiry_date`: DATE, NOT NULL
 
-#### Loan Items
-- `loan_item_id`: SERIAL PRIMARY KEY
-- `fk_loan_id`: INT, NOT NULL
-- `fk_media_instance_id`: INT, NOT NULL
-- `status`: ENUM('on_loan', 'returned', 'lost'), DEFAULT 'on_loan'
-
 #### Loans
 - `loan_id`: SERIAL PRIMARY KEY
 - `fk_member_id`: INT, NOT NULL
@@ -183,6 +177,12 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 #### rel_genre_books
 - `fk_genre_id`: INT, NOT NULL
 - `fk_book_id`: INT, NOT NULL
+
+#### Loan Items
+- `loan_item_id`: SERIAL PRIMARY KEY
+- `fk_loan_id`: INT, NOT NULL
+- `fk_media_instance_id`: INT, NOT NULL
+- `status`: ENUM('on_loan', 'returned', 'lost'), DEFAULT 'on_loan'
 
 #### rel_media_inventory_media
 - `fk_inventory_id`: INT, NOT NULL
