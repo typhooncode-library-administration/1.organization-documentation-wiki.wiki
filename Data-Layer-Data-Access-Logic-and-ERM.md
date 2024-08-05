@@ -122,17 +122,17 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Media
 - `media_id`: SERIAL PRIMARY KEY
-- `fk_media_type_id`: INT, NOT NULL
+- `fk_media_type_id`: INT,Foreign Key, NOT NULL
 - `title`: VARCHAR(100), NOT NULL
 - `publish_date`: DATE, NOT NULL
 - `language`: VARCHAR(30) NOT NULL
 
 #### Media Instances
 - `instance_id`: SERIAL PRIMARY KEY
-- `fk_inventory_id`: INT, NOT NULL
-- `status`: ENUM('available', 'checked_out', 'reserved', 'lost')
+- `fk_media_inventory_id`: INT,Foreign Key, NOT NULL
+- `status`: type: status(ENUM('available', 'checked_out', 'reserved', 'lost'))
 - `location`: VARCHAR(100)
-- `access_restriction`: ENUM('general', 'internal', 'reference_only')
+- `access_restriction`: type: access_restriction(ENUM('general', 'internal', 'reference_only'))
 
 #### Media Inventory
 - `inventory_id`: SERIAL PRIMARY KEY
