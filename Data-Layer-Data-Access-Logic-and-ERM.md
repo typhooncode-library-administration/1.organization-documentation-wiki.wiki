@@ -9,6 +9,7 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 ### ERM Diagram
 
 ![ERM Diagram](path_to_erm_diagram_image)
+![Database Structure](ERM_Bibliotheksverwaltung.drawio.png)
 
 ### Entity Descriptions
 
