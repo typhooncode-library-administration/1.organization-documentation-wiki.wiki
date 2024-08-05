@@ -123,8 +123,9 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 #### Media
 - `media_id`: SERIAL PRIMARY KEY
 - `fk_media_type_id`: INT, NOT NULL
+- `title`: VARCHAR(100), NOT NULL
 - `publish_date`: DATE, NOT NULL
-- `isbn`: VARCHAR(20), UNIQUE
+- `language`: VARCHAR(30) NOT NULL
 
 #### Media Instances
 - `instance_id`: SERIAL PRIMARY KEY
