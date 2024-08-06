@@ -193,8 +193,9 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `status`: type: status:(ENUM('on_loan', 'returned', 'lost'), DEFAULT 'on_loan')
 
 #### rel_media_inventory_media
-- `fk_inventory_id`: INT, NOT NULL
-- `fk_media_id`: INT, NOT NULL
+- `fk_media_id`: INT, PRIMARY KEY, NOT NULL
+- `fk_media_inventory_id`: INT, PRIMARY KEY, NOT NULL
+
 
 #### rel_publishers_books
 - `fk_publisher_id`: INT, NOT NULL
