@@ -20,6 +20,8 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `last_name`: VARCHAR(100)
 - `birth_date`: DATE
 
+#### Applications
+
 #### Books
 - `book_id`: Serial, Primary Key
 - `fk_media_id`: INT, Foreign Key, NOT NULL
