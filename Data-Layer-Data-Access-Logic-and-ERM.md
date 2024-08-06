@@ -198,8 +198,8 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 
 #### rel_publishers_books
-- `fk_publisher_id`: INT, NOT NULL
-- `fk_book_id`: INT, NOT NULL
+- `fk_publisher_id`: INT, PRIMARY KEY, NOT NULL
+- `fk_book_id`: INT, PRIMARY KEY, NOT NULL
 
 ### Relationships
 
