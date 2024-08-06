@@ -4,6 +4,48 @@
 
 This section outlines the functional and non-functional requirements for the Library Management System. It serves as a guideline for development and ensures that all stakeholders have a common understanding of the system's capabilities.
 
+# Software Requirements for Library Management Systems v1.0.0
+
+The Library Management System v1.0.0 aims to organize and manage the following data:
+- Employees
+- Library Members
+- Users have the following capabilities:
+  - Access to media instances
+  - Borrow, reserve, return, and extend loans of books
+  - Register and deregister for events
+  - Reserve available study seats (to be detailed in the next version)
+- Organize events
+- Manage media inventories consisting of different media types (currently books and magazines)
+- Implement loan and fee policies
+
+## Library
+- A library can have multiple employees (`employees`).
+- A library can have different opening hours for different days of the week (`library_opening_hours`).
+  - A library can have special opening hours (`special_opening_hours`) on holidays that differ from the regular opening hours.
+- A library has exactly one media inventory (`media_inventory`), which is an aggregated table consisting of the sum of all media instances (`media_instances`).
+- A library can organize multiple events (`events`) that users can register for.
+- A library can issue multiple library cards (`library_cards`) to different members.
+- A library has exactly one loan and fee policy (`loan_fee_policies`), differentiating between "internal" and "general" members.
+
+## Employee
+- An employee can only work at one library at a time.
+- An employee has exactly one job title (`positions`) at a time.
+- An employee can be assigned multiple roles (`tasks`).
+
+## Member
+Currently, there are two types of members: internal and general.
+
+- **Internal Users**: Internal users are registered by employees when they present a valid university enrollment certificate or university ID card. The university must be listed in our (`universities`) table.
+- **General Users**: All other users who do not meet the criteria for internal users are registered as general users.
+
+- Users should be able to search for media items.
+- Users should be able to reserve media items, with permissions based on their role.
+- Users should be able to borrow media items.
+- Users should be able to return media items individually or all at once 🚧 **In Progress** 🚧
+
+
+
+
 ## Functional Requirements
 
 ### User Management
