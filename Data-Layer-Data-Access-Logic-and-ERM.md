@@ -122,6 +122,8 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `overdue_fee`: DECIMAL(10, 2), NOT NULL
 - `max_overdue_fee`: DECIMAL(10, 2), NOT NULL
 
+#### Magazines
+
 #### Media
 - `media_id`: SERIAL PRIMARY KEY
 - `fk_media_type_id`: INT,Foreign Key, NOT NULL
