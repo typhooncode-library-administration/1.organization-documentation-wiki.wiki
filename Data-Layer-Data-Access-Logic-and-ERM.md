@@ -72,7 +72,6 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Libraries
 - `library_id`: SERIAL PRIMARY KEY
-- `fk_manager_id`: Foreign Key REFERENCES employees(employee_id) ON DELETE SET NULL
 - `library_name`: VARCHAR(100), NOT NULL
 - `street`: VARCHAR(100), NOT NULL
 - `house_number`: VARCHAR(10), NOT NULL
