@@ -20,8 +20,6 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `last_name`: VARCHAR(100)
 - `birth_date`: DATE
 
-#### Applications
-
 #### Books
 - `book_id`: Serial, Primary Key
 - `fk_media_id`: INT, Foreign Key, NOT NULL
@@ -44,6 +42,8 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 #### Employees
 - `employee_id`: SERIAL PRIMARY KEY
 - `fk_library_id`: INT,Foreign Key, NOT NULL
+- `fk_position_id`: INT,Foreign Key, NOT NULL
+- `fk_supervisor_id`: INT,Foreign Key, NOT NULL
 - `first_name`: VARCHAR(50), NOT NULL
 - `last_name`: VARCHAR(50), NOT NULL
 - `birth_date`: DATE, NOT NULL
@@ -52,7 +52,7 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `landline_number`: VARCHAR(20)
 - `hire_date`: DATE, NOT NULL
 - `position`: VARCHAR(100)
-- `is_manager`: BOOLEAN, DEFAULT FALSE, NOT NULL
+- `is_supervisor`: BOOLEAN, DEFAULT FALSE, NOT NULL
 
 #### Events
 - `event_id`: SERIAL PRIMARY KEY
