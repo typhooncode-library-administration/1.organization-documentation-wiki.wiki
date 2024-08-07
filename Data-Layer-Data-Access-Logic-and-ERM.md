@@ -13,6 +13,12 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 ### Entity Descriptions
 
+
+#### Activities
+- `activity_id`: SERIAL PRIMARY KEY
+- `activity_name`: VARCHAR(100), NOT NULL
+- `activity_description`: TEXT
+
 #### Authors
 - `author_id`: SERIAL, Primary Key
 - `title`: VARCHAR(100)
@@ -153,14 +159,14 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `media_type_id`: SERIAL PRIMARY KEY
 - `media_type_name`: VARCHAR(50), NOT NULL
 
+#### Positions
+- `position_id`: SERIAL PRIMARY KEY
+- `position_name`: VARCHAR(100)
+- `position_description`: TEXT
+
 #### Publishers
 - `publisher_id`: SERIAL PRIMARY KEY
 - `publisher_name`: VARCHAR(255), NOT NULL
-
-#### Roles
-- `role_id`: SERIAL PRIMARY KEY
-- `role_name`: VARCHAR(100), NOT NULL
-- `role_description`: TEXT
 
 #### Special Opening Hours
 - `fk_library_id`: INT, PRIMARY KEY, NOT NULL
@@ -180,9 +186,9 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `fk_author_id`: INT, PRIMARY KEY, NOT NULL
 - `fk_book_id`: INT, PRIMARY KEY, NOT NULL
 
-#### rel_employees_roles
+#### rel_employees_activities
 - `fk_employee_id`: INT, PRIMARY KEY, NOT NULL
-- `fk_role_id`: INT, PRIMARY KEY, NOT NULL
+- `fk_activity_id`: INT, PRIMARY KEY, NOT NULL
 
 #### rel_event_participants
 - `fk_event_id`: INT, PRIMARY KEY, NOT NULL
