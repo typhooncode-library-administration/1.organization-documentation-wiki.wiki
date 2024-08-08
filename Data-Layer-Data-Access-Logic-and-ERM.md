@@ -82,11 +82,14 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `street`: VARCHAR(100), NOT NULL
 - `house_number`: VARCHAR(10), NOT NULL
 - `city`: VARCHAR(50), NOT NULL
-- `postal_code`: VARCHAR(5), NOT NULL
-- `landline_area_code`: VARCHAR(10)
+- `postal_code`: VARCHAR(10), NOT NULL
+- `latitude`: DECIMAL(9.6), NOT NULL
+- `longitude`: DECIMAL(9.6), NOT NULL
+- `country_code`: VARCHAR(5), NOT NULL
+- `landline_area_code`: VARCHAR(5)
 - `landline_number`: VARCHAR(20)
 - `email`: VARCHAR(100), NOT NULL
-- `established_date`: DATE, NOT NULL
+- `established_date`: DATE
 - `total_study_seats`: SMALLINT
 - `total_parking_spots`: SMALLINT
 - `total_books`: INT
