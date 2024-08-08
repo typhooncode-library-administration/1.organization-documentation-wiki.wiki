@@ -8,7 +8,7 @@ Welcome to the Library Management System documentation. Here you will find detai
 
 ## Table of Contents
 
-- [Software Requirements](Software-Requirements)
+- [Software Requirements](Software-Requirements) 🚧 **In Progress Expected to be completed by 11.08.24** 🚧
 - [Data Layer: Data Access Logic and ERM](Data-Layer-Data-Access-Logic-and-ERM)
 - [Backend](Backend)
 - [Frontend](Frontend)
