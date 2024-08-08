@@ -104,6 +104,12 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `extension_date`: DATE
 - `expiry_date`: DATE, NOT NULL
 
+#### Library Opening Hours
+- `fk_library_id`: INT, PRIMARY KEY, NOT NULL (REFERENCES libraries (library_id))
+- `day_of_week`: SMALLINT, PRIMARY KEY
+- `open_time`: TIME, NOT NULL
+- `close_time`: TIME, NOT NULL
+
 #### Loans
 - `loan_id`: SERIAL PRIMARY KEY
 - `fk_member_id`: INT,Foreign Key, NOT NULL
@@ -151,7 +157,7 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 
 #### Media Inventory
 - `media_inventory_id`: SERIAL PRIMARY KEY
-- `fk_library_id`: INT,Foreign Key, NOT NULL
+- `fk_library_id`: INT,Foreign Key, NOT NULL 
 - `fk_media_id`: INT,Foreign Key, NOT NULL
 - `total_quantity`: INT, NOT NULL
 - `available_quantity`: INT, DEFAULT 0
@@ -172,7 +178,7 @@ The datalayer is responsible for managing data storage, retrieval, and database 
 - `publisher_name`: VARCHAR(255), NOT NULL
 
 #### Special Opening Hours
-- `fk_library_id`: INT, PRIMARY KEY, NOT NULL
+- `fk_library_id`: INT, PRIMARY KEY, NOT NULL (REFERENCES libraries (library_id))
 - `special_date`: DATE, PRIMARY KEY, NOT NULL
 - `open_time`: TIME, NOT NULL
 - `close_time`: TIME, NOT NULL
