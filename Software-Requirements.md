@@ -21,11 +21,24 @@ The Library Management System v1.0.0 aims to organize and manage the following d
 ## Library
 - A library can have multiple employees (`employees`).
 - A library can have different opening hours for different days of the week (`library_opening_hours`).
-  - A library can have special opening hours (`special_opening_hours`) on holidays that differ from the regular opening hours.
+- A library can have special opening hours (`special_opening_hours`) on holidays that differ from the regular opening hours.
 - A library has exactly one media inventory (`media_inventory`), which is an aggregated table consisting of the sum of all media instances (`media_instances`).
-- A library can organize multiple events (`events`) that users can register for.
+- A library can organize multiple events (`events`) that members and no members can register for. **TODO:** update ERM so that no members can also register for events
 - A library can issue multiple library cards (`library_cards`) to different members.
 - A library has exactly one loan and fee policy (`loan_fee_policies`), differentiating between "internal" and "general" members.
+- A library has exactly one manager (`library_managers`) at the same time
+
+## Library Manager
+
+- A library manager is also an employee and must be listed in the `employees` table.
+- A library manager can only manage one library at a time.
+- If the `library_id` is changed, the change will cascade and update the foreign key in the `library_managers` table.
+- Deleting a library is restricted if there are any managers listed in the `library_managers` table. You must first delete the corresponding entries in the `library_managers` table.
+- If the `employee_id` of a library manager is changed, the change will cascade and update the foreign key in the `library_managers` table.
+- Deleting an entry in the `employees` table is restricted if the employee is a library manager. If a library manager is fired or leaves his position, you must first assign a new manager in the `library_managers` table by providing a different `employee_id`, or delete the corresponding entry in the `library_managers` table before the employee entry can be removed.
+
+
+
 
 ## Employee
 - An employee can only work at one library at a time.
