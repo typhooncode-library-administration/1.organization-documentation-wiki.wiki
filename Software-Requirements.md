@@ -15,12 +15,12 @@ This section outlines the functional and non-functional requirements for the Lib
 The Library Management System v1.0.0 is designed to efficiently manage and organize all key aspects of library operations. In this initial release, the system will include the following core functionalities:
 
 - **Employee Management:** Keep detailed records of all library employees, their roles, positions, and assigned tasks.
-- **Library Member Management:** Manage information about library members, including their types (internal and general) and their borrowing rights.
+- **Library Member Management:** Manage information about library members, including their types (internal,external and general) and their borrowing rights.
 - **Media Access and Management:** Allow users to access media instances, including books and magazines, and manage these inventories effectively.
 - **Loan and Reservation System:** Enable users to borrow, reserve, return, and extend loans on available media, with rules and restrictions based on their membership type.
 - **Event Management:** Support the organization, registration, and deregistration of events within the library.
 - **Centralized Access with a Single Library Card:** Provide all members with a single library card that grants them access to all libraries managed by the system.
-- **Loan and Fee Policy Implementation:** Ensure that loans and fees are managed according to the policies set for different user groups.
+- **Loan and Fee Policy Implementation:** Ensure that loans and fees are managed according to the policies set for different user groups(internal,external or general.
 
 This version of the system focuses on reducing administrative overhead, streamlining operations, and improving user experience by centralizing these functions in a unified platform. Future versions will expand on these capabilities, introducing new features and improvements.
 
